@@ -1,0 +1,8 @@
+{
+  "name": "git",
+  "description": "Claude Code plugin: git workflow helper skills",
+  "version": "0.1.0",
+  "author": {
+    "name": "vincent178"
+  }
+}
