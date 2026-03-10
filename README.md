@@ -5,6 +5,7 @@ This repository is a **Claude Code plugin**.
 ## What it provides
 
 - `create-branch` skill: safely switch to the repo's default branch (remote HEAD), fast-forward to the latest remote, then create a new branch.
+- `ship-pr` skill: commit local changes, push the current branch, create or update a PR, then schedule a follow-up check for review comments.
 
 Because this is a plugin, skills are **namespaced**.
 
@@ -24,6 +25,13 @@ Then in Claude Code, invoke:
 
 Optional:
 - `/git:create-branch <baseBranch>`
+
+To ship a PR from your current branch:
+
+- `/git:ship-pr`
+
+Optional:
+- `/git:ship-pr <baseBranch>`
 
 ## Notes
 
