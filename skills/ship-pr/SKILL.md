@@ -95,7 +95,7 @@ Goal: safely ship your current work by committing, pushing, ensuring there’s a
 
    If `currentBranch == baseBranch`:
    - Explain that PR creation is skipped because base and head would be the same branch.
-   - Skip to step 11.
+   - Skip to step 9.
 
    First, check if a PR already exists for the current branch:
    - `gh pr view --json number,url,baseRefName,headRefName`
@@ -110,7 +110,16 @@ Goal: safely ship your current work by committing, pushing, ensuring there’s a
 
    Print the PR URL.
 
-9. **Classify change size (small/medium/big)**
+9. **Final confirmation**
+
+   Print:
+   - `git status -sb`
+   - `git log -1 --oneline`
+
+   Then state:
+   - branch name, whether a commit was created, and PR URL (if any).
+
+10. **Classify change size (small/medium/big)**
 
    Fetch latest refs so diffing against the base branch is accurate:
    - `git fetch --prune <remote>`
@@ -129,21 +138,12 @@ Goal: safely ship your current work by committing, pushing, ensuring there’s a
    - medium → **10 minutes**
    - big → **20 minutes**
 
-10. **Schedule a one-shot follow-up to check review comments**
+11. **Schedule a one-shot follow-up to check review comments**
 
    Schedule a one-time reminder (do **not** use `/loop` here):
 
    - Say (verbatim) in the chat:
 
-       - `In <N> minutes, check the PR review status and new comments for <PR URL>. Run: gh pr view <PR NUMBER> --comments && gh pr view <PR NUMBER> --json reviewDecision --jq '{url:.url, reviewDecision:.reviewDecision}'`
+      - `In <N> minutes, check the PR review status and new comments for <PR URL>, then solve the comments one by one. Run: gh pr view <PR NUMBER> --comments && gh pr view <PR NUMBER> --json reviewDecision --jq '{url:.url, reviewDecision:.reviewDecision}'`
 
    Where `<N>` is 5/10/20 based on the size classification.
-
-11. **Final confirmation**
-
-   Print:
-   - `git status -sb`
-   - `git log -1 --oneline`
-
-   Then state:
-   - branch name, whether a commit was created, PR URL, and the scheduled follow-up delay.
