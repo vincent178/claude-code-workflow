@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "dev-workflow",
-      "source": ".",
+      "source": "./",
       "description": "Skills for software development workflow"
     }
   ]
