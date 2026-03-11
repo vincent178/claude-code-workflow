@@ -1,6 +1,6 @@
 {
-  "name": "git",
-  "description": "Claude Code plugin: git workflow helper skills",
+  "name": "dev-workflow",
+  "description": "Software development workflow helper skills",
   "version": "0.1.0",
   "author": {
     "name": "vincent178"

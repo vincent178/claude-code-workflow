@@ -1,0 +1,14 @@
+{
+  "name": "dev-workflow",
+  "owner": {
+    "name": "vincent178",
+    "email": "vh7157@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "dev-workflow",
+      "source": ".",
+      "description": "Skills for software development workflow"
+    }
+  ]
+}
