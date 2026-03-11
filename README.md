@@ -1,41 +1,23 @@
-# claude-code-workflow (Claude Code plugin)
+# dev-workflow
 
-This repository is a **Claude Code plugin**.
+A Claude Code plugin that provides skills for software development workflow, such as creating branches and shipping PRs.
 
 ## What it provides
 
 - `create-branch` skill: safely switch to the repo's default branch (remote HEAD), fast-forward to the latest remote, then create a new branch.
 - `ship-pr` skill: commit local changes, push the current branch, create or update a PR, then schedule a follow-up check for review comments.
 
-Because this is a plugin, skills are **namespaced**.
+## Installation
 
-The namespace is the plugin `name` from `.claude-plugin/plugin.json`.
+### Install from marketplace
 
-## Local development / testing
-
-From the directory that contains this plugin repo:
+In Claude Code:
 
 ```bash
-claude --plugin-dir .
+/plugins marketplace add vincent178/dev-workflow
 ```
 
-Then in Claude Code, invoke:
+Then invoke:
 
-- `/git:create-branch`
-
-Optional:
-- `/git:create-branch <baseBranch>`
-
-To ship a PR from your current branch:
-
-- `/git:ship-pr`
-
-Optional:
-- `/git:ship-pr <baseBranch>`
-
-## Notes
-
-- Plugin manifest: `.claude-plugin/plugin.json`
-- Skills live under `skills/<skill-name>/SKILL.md`
-
-If you want a shorter namespace prefix, change the `name` field in `.claude-plugin/plugin.json`.
+- `/create-branch`
+- `/ship-pr`
